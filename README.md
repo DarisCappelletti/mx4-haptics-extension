@@ -1,25 +1,66 @@
-# MX4 Haptics
+# mx4-haptics-extension
 
-Estensione per Brave/Chrome (Manifest V3) che pilota il feedback aptico del
-mouse **Logitech MX Master 4** direttamente via **WebHID** (feature HID++
-`0x19B0`), senza Logitech Options+ e senza software esterni.
+Haptic feedback for the **Logitech MX Master 4**, straight from the browser — no Logi Options+ required.
 
-- Passi sopra un link o un bottone → tick aptico leggero
-- Clicchi → impulso più marcato
-- Scelta tra i 15 effetti del mouse, con test dal popup
-- Tutto locale: nessun account, nessun server, nessun dato inviato
+MX4 Haptics is a Manifest V3 extension for Brave / Chrome / Edge that drives the mouse's haptic engine directly over **WebHID** (HID++ feature `0x19B0`):
 
-## Requisiti
+- Hover over links and buttons → light tick
+- Click → stronger pulse
+- Choose between the **16 haptic waveforms** the MX Master 4 advertises, previewing each one live from the popup
+- Everything local: no account, no telemetry, no background services
 
-- Browser Chromium (Brave, Chrome, Edge…)
-- MX Master 4 collegato via USB o Bluetooth
+Works with the mouse connected via USB or Bluetooth.
 
-## Installazione (sviluppo)
+## How it works
 
-1. `brave://extensions` → attiva **Modalità sviluppatore**
-2. **Carica decompressa** → seleziona la cartella `extension/`
-3. Clicca l'icona → **Connetti** → seleziona il mouse
+```
+content script ──hover/click──▶ service worker ──WebHID──▶ MX Master 4 (HID++ 0x19B0 playWaveform)
+```
 
-## Licenza
+The service worker is the only owner of the HID connection. At connect time it resolves the
+feature index with a HID++ root query and reads the advertised waveform mask; if the device
+does not answer, it falls back to a raw byte sequence verified against the real mouse.
+Protocol details were cross-checked against
+[mx-master-4-webhid](https://github.com/mario-gutierrez/mx-master-4-webhid),
+[Solaar](https://github.com/pwr-Solaar/Solaar) and the
+[OpenLogi haptics reverse engineering](https://github.com/AprilNEA/OpenLogi/pull/1992).
 
-MIT
+## Requirements
+
+- A Chromium browser (Brave, Chrome, Edge…)
+- Logitech MX Master 4 (or MX Master 4 Business)
+
+## Install (from source)
+
+1. `brave://extensions` → enable **Developer mode** → **Load unpacked** → select the `extension/` folder
+2. Click the extension icon → **Connetti** → pick your mouse
+3. Hover away.
+
+## Known issues
+
+- **Brave clears WebHID device permissions on every browser restart** (Chrome and Edge persist
+  them). The extension softens this: on browser start it re-opens a one-click reconnect page,
+  so you are back in about five seconds.
+- One HID++ tool at a time: if OpenLogi or Logi Options+ holds the mouse handle, the popup
+  will tell you to close it.
+- The UI is in Italian for now.
+
+## Development
+
+Zero runtime dependencies, zero dev dependencies:
+
+```bash
+npm test   # node --test, 24 tests
+```
+
+Load `extension/` unpacked as above to try it.
+
+## License
+
+[MIT](LICENSE)
+
+## Credits
+
+- [mario-gutierrez/mx-master-4-webhid](https://github.com/mario-gutierrez/mx-master-4-webhid) — the WebHID proof of concept
+- [pwr-Solaar/Solaar](https://github.com/pwr-Solaar/Solaar) — MX Master 4 haptics work on Linux
+- [AprilNEA/OpenLogi](https://github.com/AprilNEA/OpenLogi) — full decode of the 0x19B0 haptic feature
