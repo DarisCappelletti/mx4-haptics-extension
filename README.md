@@ -48,7 +48,7 @@ Protocol details were cross-checked against
   the receiver.
 - One HID++ tool at a time: if OpenLogi or Logi Options+ holds the mouse handle, the popup
   will tell you to close it.
-- The UI is in Italian for now.
+- The UI is in English by default, with Italian translations (Chrome picks the language from the browser).
 
 ## Development
 

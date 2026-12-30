@@ -5,19 +5,26 @@ import { EFFECTS, DEFAULT_SETTINGS, effectById } from '../shared/effects.js';
 
 const $ = (id) => document.getElementById(id);
 
+// i18n: chrome.i18n non sostituisce testo nell'HTML, si risolve qui
+const t = (key) => chrome.i18n.getMessage(key) ?? key;
+for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+document.documentElement.lang = chrome.i18n.getUILanguage();
+
 let settings = { ...DEFAULT_SETTINGS };
 let availableIds = null; // null = maschera non nota: mostro tutti gli effetti
 
-const ERRORI = {
-  'handle-occupato': 'Impossibile aprire il mouse: un altro software (OpenLogi? Logi Options+?) ne tiene l\u2019handle. Chiudilo e riconnetti.',
-  'mouse-non-trovato': 'Mouse non trovato tra i dispositivi autorizzati: premi Connetti e selezionalo.',
-};
+const CODICI = { 'handle-occupato': 'errHandleOccupato', 'mouse-non-trovato': 'errMouseNotFound' };
 
 function mostraErrore(testo) { $('errore').textContent = testo; $('errore').hidden = false; }
-function mostraErroreCodice(codice) { mostraErrore(ERRORI[codice] ?? String(codice)); }
+function mostraErroreCodice(codice) {
+  mostraErrore(CODICI[codice] ? t(CODICI[codice]) : (codice === 'nessuna-risposta' ? t('errNoReply') : String(codice)));
+}
 function nascondiErrore() { $('errore').hidden = true; }
 
 function salva() { chrome.storage.sync.set({ settings }); }
+
+// etichetta localizzata della waveform; name tecnico come fallback
+const effLabel = (eff) => t(`effect${eff.id}`) === `effect${eff.id}` ? eff.name : t(`effect${eff.id}`);
 
 function applicaImpostazioniUI() {
   $('toggle-hover').checked = settings.hoverEnabled;
@@ -38,7 +45,7 @@ function costruisciSelect(sel) {
   for (const eff of EFFECTS) {
     const opt = document.createElement('option');
     opt.value = eff.id;
-    opt.textContent = `${eff.it} (${eff.id})`;
+    opt.textContent = `${effLabel(eff)} (${eff.id})`;
     sel.appendChild(opt);
   }
 }
@@ -50,9 +57,9 @@ function costruisciGriglia() {
     cella.dataset.id = eff.id;
     cella.title = eff.name;
     cella.innerHTML =
-      `<span class="id">${eff.id}</span><span class="nome">${eff.it}</span>` +
-      `<span class="assegna"><button type="button" data-a="hover" title="Usa per hover">H</button>` +
-      `<button type="button" data-a="click" title="Usa per click">C</button></span>`;
+      `<span class="id">${eff.id}</span><span class="nome">${effLabel(eff)}</span>` +
+      `<span class="assegna"><button type="button" data-a="hover" title="${t('assignHoverTitle')}">H</button>` +
+      `<button type="button" data-a="click" title="${t('assignClickTitle')}">C</button></span>`;
 
     cella.addEventListener('click', (e) => {
       if (e.target.tagName === 'BUTTON') return;
@@ -95,12 +102,14 @@ async function aggiornaStato() {
     availableIds = Array.isArray(st?.availableIds) ? st.availableIds : null;
     applicaDisponibilita();
     $('stato').classList.toggle('connesso', connesso);
-    $('stato-testo').textContent = connesso ? `Connesso (${st.mode})` : 'Non connesso';
+    $('stato-testo').textContent = connesso
+      ? chrome.i18n.getMessage('statusConnected', [st.mode])
+      : t('statusDisconnected');
     $('connetti').hidden = connesso;
     // il codice d'errore dice PERCHÉ non è connesso: sempre visibile in banner
     if (!connesso && st?.error) mostraErroreCodice(st.error);
   } catch {
-    $('stato-testo').textContent = 'Service worker non raggiungibile';
+    $('stato-testo').textContent = t('statusSwUnreachable');
   }
 }
 

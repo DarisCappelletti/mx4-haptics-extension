@@ -1,0 +1,64 @@
+{
+  "appName": {"message": "MX4 Haptics"},
+  "appDesc": {"message": "Feedback aptico per Logitech MX Master 4 via WebHID, senza Logi Options+."},
+
+  "statusConnected": {
+    "message": "Connesso ($MODE$)",
+    "placeholders": {"mode": {"content": "$1"}}
+  },
+  "statusDisconnected": {"message": "Non connesso"},
+  "statusSwUnreachable": {"message": "Service worker non raggiungibile"},
+
+  "errHandleOccupato": {"message": "Impossibile aprire il mouse: un altro software (OpenLogi? Logi Options+?) ne tiene l\u2019handle. Chiudilo e riconnetti."},
+  "errMouseNotFound": {"message": "Mouse non trovato tra i dispositivi autorizzati: premi Connetti e selezionalo."},
+  "errNoReply": {"message": "Nessuna risposta dal service worker."},
+
+  "tabSettings": {"message": "Impostazioni"},
+  "tabEffects": {"message": "Effetti"},
+  "btnConnect": {"message": "Connetti"},
+  "labelHoverToggle": {"message": "Hover su link e bottoni"},
+  "labelClickToggle": {"message": "Click"},
+  "labelHoverEffect": {"message": "Effetto hover"},
+  "labelClickEffect": {"message": "Effetto click"},
+
+  "effectsHint": {"message": "Clicca una cella: il mouse vibra subito. H / C: assegnala a hover / click."},
+  "assignHoverTitle": {"message": "Usa per hover"},
+  "assignClickTitle": {"message": "Usa per click"},
+
+  "effect0":  {"message": "Scatto netto"},
+  "effect1":  {"message": "Scatto smorzato"},
+  "effect2":  {"message": "Collisione secca"},
+  "effect3":  {"message": "Collisione smorzata"},
+  "effect4":  {"message": "Collisione lieve"},
+  "effect5":  {"message": "Avviso allegro"},
+  "effect6":  {"message": "Avviso deciso"},
+  "effect7":  {"message": "Completato"},
+  "effect8":  {"message": "Quadrata"},
+  "effect9":  {"message": "Onda"},
+  "effect10": {"message": "Fuoco d'artificio"},
+  "effect11": {"message": "Frenetica"},
+  "effect12": {"message": "Bussata"},
+  "effect13": {"message": "Scarica"},
+  "effect14": {"message": "Squillo"},
+  "effect27": {"message": "Collisione sussurrata"},
+
+  "grantWindowTitle": {"message": "MX4 Haptics — connessione"},
+  "grantTitle": {"message": "Connessione al mouse"},
+  "grantIntroSelect": {"message": "Premi il pulsante e seleziona il tuo MX Master 4 nell'elenco."},
+  "grantIntroNote": {"message": "Chromium non conserva i permessi dispositivo tra sessioni: dopo un riavvio del browser va rifatto, una volta."},
+  "grantSelectBtn": {"message": "Seleziona il mouse"},
+  "grantWaiting": {"message": "In attesa della selezione…"},
+  "grantNoneSelected": {"message": "Nessun dispositivo selezionato. Riprova."},
+  "grantPermissionDenied": {
+    "message": "Permesso negato: $1",
+    "placeholders": {"reason": {"content": "$1"}}
+  },
+  "grantSuccess": {"message": "Connesso! Puoi chiudere questa scheda e riaprire il popup."},
+  "grantConnectError": {
+    "message": "Errore di connessione: $1",
+    "placeholders": {"reason": {"content": "$1"}}
+  },
+  "grantErrHandleOccupato": {"message": "un altro software (OpenLogi? Logi Options+?) tiene l\u2019handle del mouse. Chiudilo e riprova."},
+  "grantErrMouseNotFound": {"message": "il mouse non risulta tra i dispositivi autorizzati."},
+  "grantErrNoReply": {"message": "nessuna risposta dal service worker."}
+}

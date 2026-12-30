@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="popup.css">
@@ -13,25 +13,25 @@
 <div id="errore" class="errore" hidden></div>
 
 <nav class="schede">
-  <button id="tab-imp" class="attiva" type="button">Impostazioni</button>
-  <button id="tab-eff" type="button">Effetti</button>
+  <button id="tab-imp" class="attiva" type="button" data-i18n="tabSettings"></button>
+  <button id="tab-eff" type="button" data-i18n="tabEffects"></button>
 </nav>
 
 <section id="pannello-imp">
-  <button id="connetti" type="button">Connetti</button>
+  <button id="connetti" type="button" data-i18n="btnConnect"></button>
 
-  <label class="riga"><span>Hover su link e bottoni</span>
+  <label class="riga"><span data-i18n="labelHoverToggle"></span>
     <input type="checkbox" id="toggle-hover" checked></label>
-  <label class="riga"><span>Click</span>
+  <label class="riga"><span data-i18n="labelClickToggle"></span>
     <input type="checkbox" id="toggle-click" checked></label>
-  <label class="riga"><span>Effetto hover</span>
+  <label class="riga"><span data-i18n="labelHoverEffect"></span>
     <select id="sel-hover"></select></label>
-  <label class="riga"><span>Effetto click</span>
+  <label class="riga"><span data-i18n="labelClickEffect"></span>
     <select id="sel-click"></select></label>
 </section>
 
 <section id="pannello-eff" hidden>
-  <p class="suggerimento">Clicca una cella: il mouse vibra subito. H / C: assegnala a hover / click.</p>
+  <p class="suggerimento" data-i18n="effectsHint"></p>
   <div id="griglia"></div>
 </section>
 

@@ -1,0 +1,64 @@
+{
+  "appName": {"message": "MX4 Haptics"},
+  "appDesc": {"message": "Haptic feedback for your Logitech MX Master 4 on every website — no Logi Options+ needed."},
+
+  "statusConnected": {
+    "message": "Connected ($MODE$)",
+    "placeholders": {"mode": {"content": "$1"}}
+  },
+  "statusDisconnected": {"message": "Not connected"},
+  "statusSwUnreachable": {"message": "Extension service not reachable"},
+
+  "errHandleOccupato": {"message": "Can't open the mouse: another program (OpenLogi? Logi Options+?) is holding its handle. Close it and reconnect."},
+  "errMouseNotFound": {"message": "Mouse not found among the authorized devices: press Connect and select it."},
+  "errNoReply": {"message": "No reply from the extension service."},
+
+  "tabSettings": {"message": "Settings"},
+  "tabEffects": {"message": "Effects"},
+  "btnConnect": {"message": "Connect"},
+  "labelHoverToggle": {"message": "Hover on links and buttons"},
+  "labelClickToggle": {"message": "Click"},
+  "labelHoverEffect": {"message": "Hover effect"},
+  "labelClickEffect": {"message": "Click effect"},
+
+  "effectsHint": {"message": "Click a cell: the mouse vibrates right away. H / C: assign it to hover / click."},
+  "assignHoverTitle": {"message": "Use for hover"},
+  "assignClickTitle": {"message": "Use for click"},
+
+  "effect0":  {"message": "Sharp snap"},
+  "effect1":  {"message": "Soft snap"},
+  "effect2":  {"message": "Sharp bump"},
+  "effect3":  {"message": "Soft bump"},
+  "effect4":  {"message": "Subtle bump"},
+  "effect5":  {"message": "Happy alert"},
+  "effect6":  {"message": "Firm alert"},
+  "effect7":  {"message": "Completed"},
+  "effect8":  {"message": "Square"},
+  "effect9":  {"message": "Wave"},
+  "effect10": {"message": "Firework"},
+  "effect11": {"message": "Frantic"},
+  "effect12": {"message": "Knock"},
+  "effect13": {"message": "Chime"},
+  "effect14": {"message": "Ring"},
+  "effect27": {"message": "Whisper bump"},
+
+  "grantWindowTitle": {"message": "MX4 Haptics — connect"},
+  "grantTitle": {"message": "Connecting the mouse"},
+  "grantIntroSelect": {"message": "Press the button and select your MX Master 4 from the list."},
+  "grantIntroNote": {"message": "Chromium doesn't keep device permissions across sessions: after a browser restart you need to redo it, once."},
+  "grantSelectBtn": {"message": "Select the mouse"},
+  "grantWaiting": {"message": "Waiting for selection…"},
+  "grantNoneSelected": {"message": "No device selected. Try again."},
+  "grantPermissionDenied": {
+    "message": "Permission denied: $1",
+    "placeholders": {"reason": {"content": "$1"}}
+  },
+  "grantSuccess": {"message": "Connected! You can close this tab and reopen the popup."},
+  "grantConnectError": {
+    "message": "Connection error: $1",
+    "placeholders": {"reason": {"content": "$1"}}
+  },
+  "grantErrHandleOccupato": {"message": "another program (OpenLogi? Logi Options+?) is holding the mouse's handle. Close it and try again."},
+  "grantErrMouseNotFound": {"message": "the mouse isn't among the authorized devices."},
+  "grantErrNoReply": {"message": "no reply from the extension service."}
+}

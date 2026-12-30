@@ -1,30 +1,31 @@
 // Catalogo waveform della feature HID++ 0x19B0 (Logitech MX Master 4).
 // Nomi dall'enum protobuf di Logi Options+ 2.9; maschera annunciata: 0x08007FFF (ID 0–14 + 27).
+// Le etichette localizzate per la UI stanno in _locales/*/messages.json (chiavi effectN).
 
 export const EFFECTS = [
-  { id: 0,  name: 'SharpStateChange', it: 'Scatto netto' },
-  { id: 1,  name: 'DampStateChange',   it: 'Scatto smorzato' },
-  { id: 2,  name: 'SharpCollision',   it: 'Collisione secca' },
-  { id: 3,  name: 'DampCollision',    it: 'Collisione smorzata' },
-  { id: 4,  name: 'SubtleCollision',  it: 'Collisione lieve' },
-  { id: 5,  name: 'HappyAlert',       it: 'Avviso allegro' },
-  { id: 6,  name: 'AngryAlert',       it: 'Avviso deciso' },
-  { id: 7,  name: 'Completed',        it: 'Completato' },
-  { id: 8,  name: 'Square',           it: 'Quadrata' },
-  { id: 9,  name: 'Wave',             it: 'Onda' },
-  { id: 10, name: 'Firework',         it: 'Fuoco d\'artificio' },
-  { id: 11, name: 'Mad',              it: 'Frenetica' },
-  { id: 12, name: 'Knock',            it: 'Bussata' },
-  { id: 13, name: 'Jingle',           it: 'Scarica' },
-  { id: 14, name: 'Ringing',          it: 'Squillo' },
-  { id: 27, name: 'WhisperCollision', it: 'Collisione sussurrata' },
+  { id: 0,  name: 'SharpStateChange' },
+  { id: 1,  name: 'DampStateChange' },
+  { id: 2,  name: 'SharpCollision' },
+  { id: 3,  name: 'DampCollision' },
+  { id: 4,  name: 'SubtleCollision' },
+  { id: 5,  name: 'HappyAlert' },
+  { id: 6,  name: 'AngryAlert' },
+  { id: 7,  name: 'Completed' },
+  { id: 8,  name: 'Square' },
+  { id: 9,  name: 'Wave' },
+  { id: 10, name: 'Firework' },
+  { id: 11, name: 'Mad' },
+  { id: 12, name: 'Knock' },
+  { id: 13, name: 'Jingle' },
+  { id: 14, name: 'Ringing' },
+  { id: 27, name: 'WhisperCollision' },
 ];
 
 export const DEFAULT_SETTINGS = {
   hoverEnabled: true,
   clickEnabled: true,
-  hoverEffect: 4,   // Collisione lieve
-  clickEffect: 12,  // Bussata
+  hoverEffect: 4,   // SubtleCollision
+  clickEffect: 12,  // Knock
 };
 
 // bit N della maschera = waveform ID N annunciata dal device
