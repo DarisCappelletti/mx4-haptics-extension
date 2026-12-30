@@ -1,0 +1,88 @@
+// Service worker: unico proprietario della connessione WebHID al mouse.
+// Content script e popup parlano solo via messaggi.
+
+import { HapticController, VENDOR_ID, PRODUCT_IDS } from '../shared/hidpp.js';
+import { DEFAULT_SETTINGS } from '../shared/effects.js';
+
+let controller = null;   // HapticController connesso
+let connecting = null;  // connessione in corso (evita doppie open)
+let settings = { ...DEFAULT_SETTINGS };
+
+chrome.storage.sync.get('settings').then(({ settings: saved }) => {
+  if (saved) settings = { ...DEFAULT_SETTINGS, ...saved };
+});
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && changes.settings) {
+    settings = { ...DEFAULT_SETTINGS, ...changes.settings.newValue };
+  }
+});
+
+// getDevices() non richiede gesture: il grant permanente è già stato dato dal popup
+async function ensureConnected() {
+  if (controller && controller.mode) return controller;
+  if (!connecting) {
+    connecting = (async () => {
+      const devices = await navigator.hid.getDevices();
+      const device = devices.find(d => d.vendorId === VENDOR_ID && PRODUCT_IDS.includes(d.productId));
+      if (!device) throw new Error('mouse-non-trovato');
+      controller = new HapticController(device);
+      await controller.connect();
+      return controller;
+    })().catch((e) => {
+      controller = null;
+      throw e;
+    }).finally(() => { connecting = null; });
+  }
+  return connecting;
+}
+
+// Codici stabili che il popup traduce in messaggi umani
+function errorCode(e) {
+  const m = String(e?.message ?? e);
+  if (/occupato/i.test(m)) return 'handle-occupato';
+  if (/non[- ]trovato/i.test(m)) return 'mouse-non-trovato';
+  return m;
+}
+
+async function handle(msg) {
+  switch (msg?.type) {
+    case 'connect':
+      try {
+        const c = await ensureConnected();
+        return { ok: true, mode: c.mode };
+      } catch (e) { return { ok: false, error: errorCode(e) }; }
+
+    case 'haptic': {
+      const kind = msg.kind === 'click' ? 'click' : 'hover';
+      if (!settings[kind + 'Enabled']) return { ok: true, skipped: true };
+      try {
+        const c = await ensureConnected();
+        await c.play(settings[kind + 'Effect']);
+        return { ok: true };
+      } catch (e) { return { ok: false, error: errorCode(e) }; }
+    }
+
+    case 'test-effect':
+      try {
+        const c = await ensureConnected();
+        await c.play(msg.id);
+        return { ok: true };
+      } catch (e) { return { ok: false, error: errorCode(e) }; }
+
+    case 'get-status':
+      return {
+        connected: !!(controller && controller.mode),
+        mode: controller?.mode ?? null,
+        settings,
+      };
+
+    default:
+      return { ok: false, error: 'messaggio-sconosciuto' };
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  handle(msg).then(sendResponse);
+  return true; // risposta asincrona
+});
