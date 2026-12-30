@@ -22,7 +22,12 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 // getDevices() non richiede gesture: il grant permanente è già stato dato dal popup
 async function ensureConnected() {
-  if (controller && controller.mode) return controller;
+  // handle stantio: il device spento/riacceso torna come NUOVA istanza,
+  // quella in memoria resta muta (i report non falliscono, non fanno nulla)
+  if (controller && controller.mode) {
+    if (controller.device.opened) return controller;
+    controller = null;
+  }
   if (!connecting) {
     connecting = (async () => {
       const devices = await navigator.hid.getDevices();
@@ -109,6 +114,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   handle(msg).then(sendResponse);
   return true; // risposta asincrona
 });
+
+// Il device può sparire a metà sessione (spegnimento, unplug, BT riconnessione):
+// Chromium lo segnala qui — si invalida il controller all'istante, senza
+// aspettare che un report fallisca (e a volte non fallisce affatto).
+if (navigator.hid && navigator.hid.addEventListener) {
+  navigator.hid.addEventListener('disconnect', ({ device }) => {
+    if (controller && controller.device === device) controller = null;
+  });
+}
 
 // Brave non conserva i permessi WebHID tra sessioni (verificato: anche i siti
 // normali li perdono al riavvio). Alla partenza riapre il tab di riconnessione,
