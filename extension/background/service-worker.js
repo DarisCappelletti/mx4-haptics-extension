@@ -8,7 +8,9 @@ let controller = null;   // HapticController connesso
 let connecting = null;  // connessione in corso (evita doppie open)
 let settings = { ...DEFAULT_SETTINGS };
 
-chrome.storage.sync.get('settings').then(({ settings: saved }) => {
+// al risveglio del SW la prima vibrazione può arrivare prima che storage
+// sia stato letto: handle() attende questa promise
+const settingsReady = chrome.storage.sync.get('settings').then(({ settings: saved }) => {
   if (saved) settings = { ...DEFAULT_SETTINGS, ...saved };
 });
 
@@ -48,6 +50,7 @@ function errorCode(e) {
 }
 
 async function handle(msg) {
+  await settingsReady;
   switch (msg?.type) {
     case 'connect':
       try {
