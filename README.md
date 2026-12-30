@@ -41,6 +41,11 @@ Protocol details were cross-checked against
 - **Brave clears WebHID device permissions on every browser restart** (Chrome and Edge persist
   them). The extension softens this: on browser start it re-opens a one-click reconnect page,
   so you are back in about five seconds.
+- **Power-cycling a Bluetooth-connected mouse invalidates its grant**: Chromium treats the
+  re-connected device as a new one and asks for authorization again. The extension opens the
+  reconnect page automatically the first time you hover after the mouse comes back. Connecting
+  the mouse through its USB receiver (Bolt) avoids this entirely, since the grant stays with
+  the receiver.
 - One HID++ tool at a time: if OpenLogi or Logi Options+ holds the mouse handle, the popup
   will tell you to close it.
 - The UI is in Italian for now.
