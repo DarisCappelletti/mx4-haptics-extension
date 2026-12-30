@@ -9,7 +9,7 @@ const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(src, sandbox);
 
-const { isInteractive, shouldHover, makeThrottle, INTERACTIVE_SELECTOR } = sandbox;
+const { isInteractive, shouldHover, makeThrottle, INTERACTIVE_SELECTOR, firstInteractiveInPath } = sandbox;
 
 // Elemento finto: closest risponde solo se "interattivo", matches solo se "disabled"
 function makeEl({ interactive = true, disabled = false } = {}) {
@@ -50,6 +50,20 @@ test('makeThrottle: prima passa, subito dopo no, dopo l intervallo sì', async (
   assert.equal(ok(), false);
   await new Promise((r) => setTimeout(r, 15));
   assert.equal(ok(), true);
+});
+
+test('firstInteractiveInPath: vede dentro lo shadow DOM (mouseover retargeta sull host)', () => {
+  const inner = makeEl();                       // elemento dentro lo shadow root
+  const host = makeEl({ interactive: false });  // host non interattivo
+  assert.equal(firstInteractiveInPath([inner, host]), inner);
+  // host interattivo: si ferma lì
+  const hostOk = makeEl();
+  assert.equal(firstInteractiveInPath([{ nodeType: 3 }, hostOk]), hostOk);
+  // niente di interattivo nel path
+  assert.equal(firstInteractiveInPath([makeEl({ interactive: false }), host]), null);
+  // path assente/vuoto → null
+  assert.equal(firstInteractiveInPath(null), null);
+  assert.equal(firstInteractiveInPath([]), null);
 });
 
 test('selettore: copre link, bottoni, input (non hidden), summary, contenteditable', () => {

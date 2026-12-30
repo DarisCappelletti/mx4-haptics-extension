@@ -6,6 +6,7 @@ import { EFFECTS, DEFAULT_SETTINGS, effectById } from '../shared/effects.js';
 const $ = (id) => document.getElementById(id);
 
 let settings = { ...DEFAULT_SETTINGS };
+let availableIds = null; // null = maschera non nota: mostro tutti gli effetti
 
 const ERRORI = {
   'handle-occupato': 'Impossibile aprire il mouse: un altro software (OpenLogi? Logi Options+?) ne tiene l\u2019handle. Chiudilo e riconnetti.',
@@ -71,10 +72,28 @@ function costruisciGriglia() {
   }
 }
 
+function disponibile(id) {
+  return availableIds === null || availableIds.includes(id);
+}
+
+// nasconde le celle e le opzioni di effetti che il device non annuncia
+function applicaDisponibilita() {
+  for (const cella of document.querySelectorAll('.cella')) {
+    cella.hidden = !disponibile(Number(cella.dataset.id));
+  }
+  for (const opt of document.querySelectorAll('#sel-hover option, #sel-click option')) {
+    const ok = disponibile(Number(opt.value));
+    opt.disabled = !ok;
+    opt.hidden = !ok;
+  }
+}
+
 async function aggiornaStato() {
   try {
     const st = await chrome.runtime.sendMessage({ type: 'get-status' });
     const connesso = !!st?.connected;
+    availableIds = Array.isArray(st?.availableIds) ? st.availableIds : null;
+    applicaDisponibilita();
     $('stato').classList.toggle('connesso', connesso);
     $('stato-testo').textContent = connesso ? `Connesso (${st.mode})` : 'Non connesso';
     $('connetti').hidden = connesso;

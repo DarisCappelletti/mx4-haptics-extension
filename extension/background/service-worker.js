@@ -2,7 +2,7 @@
 // Content script e popup parlano solo via messaggi.
 
 import { HapticController, VENDOR_ID, PRODUCT_IDS } from '../shared/hidpp.js';
-import { DEFAULT_SETTINGS } from '../shared/effects.js';
+import { DEFAULT_SETTINGS, parseWaveformMask } from '../shared/effects.js';
 
 let controller = null;   // HapticController connesso
 let connecting = null;  // connessione in corso (evita doppie open)
@@ -65,7 +65,12 @@ async function handle(msg) {
         const c = await ensureConnected();
         await c.play(settings[kind + 'Effect']);
         return { ok: true };
-      } catch (e) { return { ok: false, error: errorCode(e) }; }
+      } catch (e) {
+        // handle perso a metà sessione (sleep BT, unplug, altro software):
+        // si butta il controller e la prossima vibrazione riconnette
+        controller = null;
+        return { ok: false, error: errorCode(e) };
+      }
     }
 
     case 'test-effect':
@@ -73,15 +78,25 @@ async function handle(msg) {
         const c = await ensureConnected();
         await c.play(msg.id);
         return { ok: true };
-      } catch (e) { return { ok: false, error: errorCode(e) }; }
+      } catch (e) {
+        controller = null;
+        return { ok: false, error: errorCode(e) };
+      }
 
     case 'get-status': {
       // il SW MV3 si sospende e perde il controller: lo stato va riconnesso, non solo letto
       try {
         const c = await ensureConnected();
-        return { connected: true, mode: c.mode, settings };
+        return {
+          connected: true,
+          mode: c.mode,
+          // null = maschera non nota (demo): il popup mostra tutti gli effetti
+          availableIds: c.waveformMask !== null && c.waveformMask !== undefined
+            ? parseWaveformMask(c.waveformMask) : null,
+          settings,
+        };
       } catch (e) {
-        return { connected: false, mode: null, error: errorCode(e), settings };
+        return { connected: false, mode: null, error: errorCode(e), availableIds: null, settings };
       }
     }
 

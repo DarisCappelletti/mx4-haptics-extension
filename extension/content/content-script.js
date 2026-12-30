@@ -35,6 +35,17 @@ function makeThrottle(intervalMs) {
   };
 }
 
+// mouseover retargeta sull'host per gli elementi dentro shadow DOM:
+// serve il primo elemento interattivo lungo il composedPath, non il target.
+function firstInteractiveInPath(path) {
+  if (!path || !path.length) return null;
+  for (const node of path) {
+    const el = isInteractive(node);
+    if (el) return el;
+  }
+  return null;
+}
+
 if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
   let lastHoverEl = null;
   const hoverOk = makeThrottle(80);
@@ -45,15 +56,19 @@ if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
     chrome.runtime.sendMessage({ type: 'haptic', kind }).catch(() => {});
   }
 
+  function targetInterattivo(e) {
+    return e.composedPath ? firstInteractiveInPath(e.composedPath()) : isInteractive(e.target);
+  }
+
   document.addEventListener('mouseover', (e) => {
-    const el = isInteractive(e.target);
+    const el = targetInterattivo(e);
     if (!shouldHover(lastHoverEl, el)) return;
     lastHoverEl = el;
     if (hoverOk()) send('hover');
   }, { capture: true, passive: true });
 
   document.addEventListener('click', (e) => {
-    if (!isInteractive(e.target)) return;
+    if (!targetInterattivo(e)) return;
     if (clickOk()) send('click');
   }, { capture: true, passive: true });
 }

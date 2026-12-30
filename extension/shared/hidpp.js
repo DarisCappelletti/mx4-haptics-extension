@@ -44,6 +44,8 @@ export function parseRootReply(data) {
 }
 
 export function parseCapabilitiesReply(data, featureIndex) {
+  // serve l'intero header + 4 byte di maschera: corto → null (mai NaN)
+  if (data.length < 9) return null;
   if (data[0] !== featureIndex || data[1] !== SOFTWARE_ID) return null;
   return {
     flags: data[2],

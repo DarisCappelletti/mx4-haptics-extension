@@ -43,6 +43,10 @@ test('parseCapabilitiesReply', () => {
   assert.equal(parseCapabilitiesReply(new Uint8Array([0x04, 0x0e, 0x01, 0x01, 0x50, 0x08, 0x00, 0x7f, 0xff]), 3), null);
 });
 
+test('parseCapabilitiesReply: risposta corta → null, mai maschera NaN', () => {
+  assert.equal(parseCapabilitiesReply(new Uint8Array([0x03, 0x0e, 0x01]), 3), null);
+});
+
 test('connect: percorso hidpp', async () => {
   const fake = new FakeHIDDevice({ responses: [
     { reportId: 0x11, data: [0x00, 0x0e, 0x03, 0x00] },

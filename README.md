@@ -50,7 +50,7 @@ Protocol details were cross-checked against
 Zero runtime dependencies, zero dev dependencies:
 
 ```bash
-npm test   # node --test, 24 tests
+npm test   # node --test
 ```
 
 Load `extension/` unpacked as above to try it.
