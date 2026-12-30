@@ -97,10 +97,8 @@ async function aggiornaStato() {
     $('stato').classList.toggle('connesso', connesso);
     $('stato-testo').textContent = connesso ? `Connesso (${st.mode})` : 'Non connesso';
     $('connetti').hidden = connesso;
-    // il codice d'errore dice PERCHÉ non è connesso (grant perso vs handle occupato)
-    if (!connesso && st?.error && st.error !== 'mouse-non-trovato') {
-      mostraErroreCodice(st.error);
-    }
+    // il codice d'errore dice PERCHÉ non è connesso: sempre visibile in banner
+    if (!connesso && st?.error) mostraErroreCodice(st.error);
   } catch {
     $('stato-testo').textContent = 'Service worker non raggiungibile';
   }
