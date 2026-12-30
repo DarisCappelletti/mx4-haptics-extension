@@ -1,0 +1,16 @@
+# Documenti di lavoro (design, note, piani) — restano fuori dal repo
+design-notes/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Dipendenze / build
+node_modules/
+dist/
+*.zip
