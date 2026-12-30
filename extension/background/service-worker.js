@@ -6,6 +6,7 @@ import { DEFAULT_SETTINGS, parseWaveformMask } from '../shared/effects.js';
 
 let controller = null;   // HapticController connesso
 let connecting = null;  // connessione in corso (evita doppie open)
+let dispositivoPerso = false; // un solo tab di riconnessione per "episodio"
 let settings = { ...DEFAULT_SETTINGS };
 
 // al risveglio del SW la prima vibrazione può arrivare prima che storage
@@ -35,6 +36,7 @@ async function ensureConnected() {
       if (!device) throw new Error('mouse-non-trovato');
       controller = new HapticController(device);
       await controller.connect();
+      dispositivoPerso = false; // tornato: il prossimo "episodio" riaprirà il tab
       // ricorda che l'estensione è stata usata: serve al tab di riconnessione onStartup
       chrome.storage.sync.set({ everConnected: true });
       return controller;
@@ -52,6 +54,16 @@ function errorCode(e) {
   if (/occupato/i.test(m)) return 'handle-occupato';
   if (/non[- ]trovato/i.test(m)) return 'mouse-non-trovato';
   return m;
+}
+
+// Il mouse BT ri-acceso è un device NUOVO per Chromium: il grant vecchio non
+// vale e solo il chooser può ri-autorizzarlo. Aprimo il tab una volta per
+// episodio, così l'utente non resta con hover muti e senza spiegazioni.
+function segnalaDispositivoPerso(e) {
+  if (dispositivoPerso) return;
+  if (!/non[- ]trovato/i.test(String(e?.message ?? e))) return;
+  dispositivoPerso = true;
+  chrome.tabs.create({ url: chrome.runtime.getURL('popup/grant.html') });
 }
 
 async function handle(msg) {
@@ -74,6 +86,7 @@ async function handle(msg) {
         // handle perso a metà sessione (sleep BT, unplug, altro software):
         // si butta il controller e la prossima vibrazione riconnette
         controller = null;
+        segnalaDispositivoPerso(e);
         return { ok: false, error: errorCode(e) };
       }
     }
@@ -85,6 +98,7 @@ async function handle(msg) {
         return { ok: true };
       } catch (e) {
         controller = null;
+        segnalaDispositivoPerso(e);
         return { ok: false, error: errorCode(e) };
       }
 
