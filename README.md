@@ -2,6 +2,10 @@
 
 Haptic feedback for the **Logitech MX Master 4**, straight from the browser — no Logi Options+ required.
 
+| Settings | Effects |
+|---|---|
+| ![Popup with the Settings tab open, showing hover and click toggles and the assigned waveforms](docs/screenshot-settings.png) | ![Popup with the Effects tab open, showing all 16 waveforms assignable to hover or click](docs/screenshot-effects.png) |
+
 MX4 Haptics is a Manifest V3 extension for Brave / Chrome / Edge that drives the mouse's haptic engine directly over **WebHID** (HID++ feature `0x19B0`):
 
 - Hover over links and buttons → light tick
