@@ -1,0 +1,142 @@
+:root {
+  --verde: #1a7f37;
+  --bordo: #e4e4e9;
+  --testo-secondario: #6b6b76;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  font: 13px/1.45 system-ui, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--bordo);
+}
+
+#stato { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
+.pallino { width: 8px; height: 8px; border-radius: 50%; background: #b9b9c2; display: inline-block; }
+#stato.connesso .pallino { background: var(--verde); }
+#stato.connesso #stato-testo { color: var(--verde); }
+
+.errore {
+  margin: 9px 13px 0;
+  padding: 8px 10px;
+  border: 1px solid #e3b7b7;
+  background: #fdf0f0;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: #8a2b2b;
+}
+
+.schede { display: flex; border-bottom: 1px solid var(--bordo); }
+.schede button {
+  flex: 1;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--testo-secondario);
+  cursor: pointer;
+}
+.schede button.attiva {
+  font-weight: 600;
+  color: #222;
+  border-bottom: 2px solid var(--verde);
+}
+
+section { padding: 11px 13px; }
+
+#connetti {
+  width: 100%;
+  padding: 7px 0;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  background: var(--verde);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+#connetti:hover { filter: brightness(1.07); }
+
+.riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+}
+.riga select {
+  max-width: 170px;
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 6px;
+  border: 1px solid var(--bordo);
+  border-radius: 6px;
+}
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--verde); }
+
+.suggerimento { font-size: 10.5px; color: var(--testo-secondario); margin: 0 0 8px; }
+
+#griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.cella {
+  position: relative;
+  border: 1px solid var(--bordo);
+  border-radius: 7px;
+  padding: 6px 4px 5px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 11px;
+}
+.cella:hover { border-color: var(--verde); }
+.cella .id { display: block; font-size: 10px; color: var(--testo-secondario); }
+.cella .nome { display: block; }
+.assegna { position: absolute; top: 2px; right: 3px; display: flex; gap: 2px; }
+.assegna button {
+  border: 1px solid var(--bordo);
+  border-radius: 4px;
+  background: #fff;
+  font: 600 8.5px/1.4 system-ui;
+  color: var(--testo-secondario);
+  padding: 0 3px;
+  cursor: pointer;
+}
+.assegna button:hover { border-color: var(--verde); color: var(--verde); }
+.cella.assegnata-h .assegna button[data-a="hover"],
+.cella.assegnata-c .assegna button[data-a="click"] {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+
+/* pagina di grant (aperta in tab) */
+body.pagina-grant { width: auto; min-height: 60vh; }
+body.pagina-grant main {
+  max-width: 420px;
+  margin: 12vh auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+body.pagina-grant h1 { font-size: 20px; margin-bottom: 8px; }
+body.pagina-grant p { color: #444; }
+#grant-btn {
+  margin-top: 14px;
+  padding: 9px 22px;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  background: var(--verde);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#grant-btn:hover { filter: brightness(1.07); }
+#grant-btn:disabled { opacity: .6; cursor: default; }

@@ -3,7 +3,7 @@
   "name": "MX4 Haptics",
   "version": "0.1.0",
   "description": "Feedback aptico per Logitech MX Master 4 via WebHID, senza Logi Options+.",
-  "permissions": ["hid", "storage"],
+  "permissions": ["storage"],
   "background": {"service_worker": "background/service-worker.js", "type": "module"},
   "content_scripts": [{"matches": ["<all_urls>"], "js": ["content/content-script.js"], "run_at": "document_idle"}],
   "action": {"default_title": "MX4 Haptics", "default_popup": "popup/popup.html"}

@@ -28,6 +28,8 @@ async function ensureConnected() {
       if (!device) throw new Error('mouse-non-trovato');
       controller = new HapticController(device);
       await controller.connect();
+      // ricorda che l'estensione è stata usata: serve al tab di riconnessione onStartup
+      chrome.storage.sync.set({ everConnected: true });
       return controller;
     })().catch((e) => {
       controller = null;
@@ -70,12 +72,15 @@ async function handle(msg) {
         return { ok: true };
       } catch (e) { return { ok: false, error: errorCode(e) }; }
 
-    case 'get-status':
-      return {
-        connected: !!(controller && controller.mode),
-        mode: controller?.mode ?? null,
-        settings,
-      };
+    case 'get-status': {
+      // il SW MV3 si sospende e perde il controller: lo stato va riconnesso, non solo letto
+      try {
+        const c = await ensureConnected();
+        return { connected: true, mode: c.mode, settings };
+      } catch (e) {
+        return { connected: false, mode: null, error: errorCode(e), settings };
+      }
+    }
 
     default:
       return { ok: false, error: 'messaggio-sconosciuto' };
@@ -85,4 +90,16 @@ async function handle(msg) {
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   handle(msg).then(sendResponse);
   return true; // risposta asincrona
+});
+
+// Brave non conserva i permessi WebHID tra sessioni (verificato: anche i siti
+// normali li perdono al riavvio). Alla partenza riapre il tab di riconnessione,
+// una sola volta per sessione e solo se il mouse era mai stato collegato.
+chrome.runtime.onStartup.addListener(async () => {
+  const { everConnected } = await chrome.storage.sync.get('everConnected');
+  if (!everConnected) return;
+  const s = await chrome.storage.session.get('grantAperto');
+  if (s.grantAperto) return;
+  await chrome.storage.session.set({ grantAperto: true });
+  chrome.tabs.create({ url: chrome.runtime.getURL('popup/grant.html') });
 });

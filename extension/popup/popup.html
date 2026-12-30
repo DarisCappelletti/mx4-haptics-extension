@@ -1,8 +1,40 @@
 <!doctype html>
 <html lang="it">
-<head><meta charset="utf-8"><title>MX4 Haptics</title></head>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
 <body>
-  <!-- segnaposto: sostituito nel Task 4 -->
-  <p>MX4 Haptics — popup in arrivo</p>
+<header>
+  <strong>MX4 Haptics</strong>
+  <span id="stato"><span class="pallino" id="pallino"></span><span id="stato-testo">…</span></span>
+</header>
+
+<div id="errore" class="errore" hidden></div>
+
+<nav class="schede">
+  <button id="tab-imp" class="attiva" type="button">Impostazioni</button>
+  <button id="tab-eff" type="button">Effetti</button>
+</nav>
+
+<section id="pannello-imp">
+  <button id="connetti" type="button">Connetti</button>
+
+  <label class="riga"><span>Hover su link e bottoni</span>
+    <input type="checkbox" id="toggle-hover" checked></label>
+  <label class="riga"><span>Click</span>
+    <input type="checkbox" id="toggle-click" checked></label>
+  <label class="riga"><span>Effetto hover</span>
+    <select id="sel-hover"></select></label>
+  <label class="riga"><span>Effetto click</span>
+    <select id="sel-click"></select></label>
+</section>
+
+<section id="pannello-eff" hidden>
+  <p class="suggerimento">Clicca una cella: il mouse vibra subito. H / C: assegnala a hover / click.</p>
+  <div id="griglia"></div>
+</section>
+
+<script type="module" src="popup.js"></script>
 </body>
 </html>
