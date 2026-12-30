@@ -64,6 +64,10 @@ npm test   # node --test
 
 Load `extension/` unpacked as above to try it.
 
+## Support
+
+If MX4 Haptics makes your mouse feel alive, consider [sponsoring the project](https://github.com/sponsors/DarisCappelletti) 💚
+
 ## License
 
 [MIT](LICENSE)
