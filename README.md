@@ -30,10 +30,14 @@ Protocol details were cross-checked against
 - A Chromium browser (Brave, Chrome, Edge…)
 - Logitech MX Master 4 (or MX Master 4 Business)
 
+## Privacy
+
+This extension collects **no user data**. There is no account, no telemetry, no analytics and no network access of any kind: everything runs locally in the browser. The content script only listens for hover and click events on interactive elements to trigger the vibration — it never reads, stores or transmits page content, URLs or browsing history. Settings (which effects are enabled or assigned) are stored with `chrome.storage.sync` and travel only with the browser's own sync, if the user has it enabled.
+
 ## Install (from source)
 
 1. `brave://extensions` → enable **Developer mode** → **Load unpacked** → select the `extension/` folder
-2. Click the extension icon → **Connetti** → pick your mouse
+2. Click the extension icon → **Connect** → pick your mouse
 3. Hover away.
 
 ## Known issues
